@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestSprite Framework Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 4px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+    </style>
+</head>
+<body>
+    <h1>🧪 TestSprite Framework Verification</h1>
+    <div id="results"></div>
+    
+    <script src="test/TestSprite.js"></script>
+    <script src="test/snake-game-tests.js"></script>
+    <script src="test/test-runner.js"></script>
+    <script>
+        function addResult(message, type = 'info') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            div.textContent = message;
+            results.appendChild(div);
+        }
+        
+        // Test framework loading
+        addResult('Testing TestSprite framework components...', 'info');
+        
+        // Check TestSprite class
+        if (typeof TestSprite !== 'undefined') {
+            addResult('✅ TestSprite class loaded successfully', 'success');
+        } else {
+            addResult('❌ TestSprite class not found', 'error');
+        }
+        
+        // Check SnakeGameTestSuite class
+        if (typeof SnakeGameTestSuite !== 'undefined') {
+            addResult('✅ SnakeGameTestSuite class loaded successfully', 'success');
+        } else {
+            addResult('❌ SnakeGameTestSuite class not found', 'error');
+        }
+        
+        // Check SnakeGameTester class
+        if (typeof SnakeGameTester !== 'undefined') {
+            addResult('✅ SnakeGameTester class loaded successfully', 'success');
+        } else {
+            addResult('❌ SnakeGameTester class not found', 'error');
+        }
+        
+        // Test basic TestSprite functionality
+        try {
+            const testSprite = new TestSprite({});
+            addResult('✅ TestSprite instance created successfully', 'success');
+            
+            // Test adding a simple test
+            testSprite.addTest('Simple Test', () => {
+                if (1 + 1 !== 2) {
+                    throw new Error('Math is broken');
+                }
+            }, 'test');
+            addResult('✅ Test addition works', 'success');
+            
+        } catch (error) {
+            addResult(`❌ TestSprite functionality test failed: ${error.message}`, 'error');
+        }
+        
+        addResult('TestSprite framework verification complete!', 'info');
+        
+        // Link to full test
+        setTimeout(() => {
+            const link = document.createElement('a');
+            link.href = 'test.html';
+            link.textContent = '🎮 Go to Full TestSprite Testing Interface';
+            link.style.display = 'block';
+            link.style.marginTop = '20px';
+            link.style.padding = '10px';
+            link.style.background = '#007bff';
+            link.style.color = 'white';
+            link.style.textAlign = 'center';
+            link.style.textDecoration = 'none';
+            link.style.borderRadius = '4px';
+            document.body.appendChild(link);
+        }, 1000);
+    </script>
+</body>
+</html>

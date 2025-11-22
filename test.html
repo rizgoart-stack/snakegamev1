@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game - Test Mode</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .test-mode-header {
+            background: #2c3e50;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .test-controls {
+            background: #34495e;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .test-btn:hover {
+            background: #2980b9;
+        }
+        
+        .test-btn.running {
+            background: #e74c3c;
+        }
+        
+        .test-btn:disabled {
+            background: #7f8c8d;
+            cursor: not-allowed;
+        }
+        
+        .test-info {
+            background: #ecf0f1;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .test-info h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .keyboard-shortcuts {
+            background: #f39c12;
+            color: white;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-mode-header">
+        🧪 SNAKE GAME - TEST MODE (TestSprite Framework)
+    </div>
+    
+    <div class="test-controls">
+        <button id="runAllTests" class="test-btn">🏃 Run All Tests</button>
+        <button id="runPerformanceTests" class="test-btn">⚡ Run Performance Tests</button>
+        <button id="runSpriteTests" class="test-btn">🎨 Run Sprite Tests</button>
+        <button id="runGameLogicTests" class="test-btn">🎮 Run Game Logic Tests</button>
+        <button id="runEdgeCaseTests" class="test-btn">🔍 Run Edge Case Tests</button>
+        <button id="runBenchmark" class="test-btn">📊 Run Performance Benchmark</button>
+        <button id="exportResults" class="test-btn">💾 Export Results</button>
+        <button id="toggleTestPanel" class="test-btn">👁️ Toggle Test Panel</button>
+    </div>
+    
+    <div class="test-info">
+        <h3>🎯 TestSprite Testing Framework</h3>
+        <p>This is the enhanced Snake game with comprehensive testing capabilities. The TestSprite framework provides automated testing for sprite rendering, game mechanics, performance, and edge cases.</p>
+        <p><strong>Features:</strong></p>
+        <ul>
+            <li>🎨 <strong>Sprite Rendering Tests:</strong> Canvas drawing, color accuracy, positioning</li>
+            <li>🎮 <strong>Game Mechanics Tests:</strong> Snake movement, food generation, collision detection</li>
+            <li>⚡ <strong>Performance Tests:</strong> FPS monitoring, memory usage, response times</li>
+            <li>👤 <strong>User Experience Tests:</strong> Controls, pause/resume, game over handling</li>
+            <li>🔍 <strong>Edge Case Tests:</strong> Boundary conditions, error handling, state transitions</li>
+        </ul>
+    </div>
+    
+    <div class="keyboard-shortcuts">
+        <strong>⌨️ Keyboard Shortcuts:</strong>
+        <ul style="margin: 5px 0; padding-left: 20px;">
+            <li><strong>Ctrl+Shift+T:</strong> Toggle Test Panel visibility</li>
+            <li><strong>Space:</strong> Start/Pause game (when game is focused)</li>
+            <li><strong>Arrow Keys:</strong> Control snake direction</li>
+            <li><strong>R:</strong> Reset game</li>
+        </ul>
+    </div>
+
+    <!-- Original game content -->
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🐍 Snake Game</h1>
+            <div class="score-container">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="high-score">High Score: <span id="highScore">0</span></div>
+                <div class="game-speed">Speed: <span id="gameSpeed">Normal</span></div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            
+            <div class="game-controls">
+                <button id="startBtn" class="btn btn-primary">▶️ Start Game</button>
+                <button id="pauseBtn" class="btn btn-secondary" disabled>⏸️ Pause</button>
+                <button id="resetBtn" class="btn btn-danger">🔄 Reset</button>
+                <button id="speedBtn" class="btn btn-info">⚡ Speed: Normal</button>
+            </div>
+            
+            <div class="game-instructions">
+                <h3>🎮 How to Play:</h3>
+                <p>Use <strong>↑ ↓ ← →</strong> arrow keys to control the snake</p>
+                <p>🍎 Eat food to grow and increase your score</p>
+                <p>❌ Avoid hitting walls or yourself</p>
+                <p>⚡ Try different speeds for more challenge</p>
+            </div>
+        </div>
+        
+        <div id="gameOverModal" class="modal">
+            <div class="modal-content">
+                <h2>💀 Game Over!</h2>
+                <p>Your final score: <span id="finalScore">0</span></p>
+                <p id="newHighScore" style="display: none; color: #f39c12; font-weight: bold;">🎉 New High Score!</p>
+                <button id="playAgainBtn" class="btn btn-primary">🔄 Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TestSprite Framework -->
+    <script src="test/TestSprite.js"></script>
+    <script src="test/snake-game-tests.js"></script>
+    <script src="test/test-runner.js"></script>
+    
+    <!-- Original game script -->
+    <script src="script.js"></script>
+    
+    <script>
+        // Wait for the test framework to initialize
+        window.addEventListener('load', async () => {
+            // Wait for the game and test framework to be ready
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            const tester = window.snakeGameTester;
+            
+            if (!tester) {
+                console.error('Test framework not initialized');
+                return;
+            }
+            
+            // Test control buttons
+            document.getElementById('runAllTests').addEventListener('click', async () => {
+                const btn = document.getElementById('runAllTests');
+                btn.classList.add('running');
+                btn.disabled = true;
+                btn.textContent = '🏃 Running All Tests...';
+                
+                try {
+                    await tester.testSprite.runAllTests();
+                } finally {
+                    btn.classList.remove('running');
+                    btn.disabled = false;
+                    btn.textContent = '🏃 Run All Tests';
+                }
+            });
+            
+            document.getElementById('runPerformanceTests').addEventListener('click', async () => {
+                const btn = document.getElementById('runPerformanceTests');
+                btn.classList.add('running');
+                btn.disabled = true;
+                btn.textContent = '⚡ Running Performance Tests...';
+                
+                try {
+                    await tester.testSprite.runTestsByCategory('performance');
+                } finally {
+                    btn.classList.remove('running');
+                    btn.disabled = false;
+                    btn.textContent = '⚡ Run Performance Tests';
+                }
+            });
+            
+            document.getElementById('runSpriteTests').addEventListener('click', async () => {
+                const btn = document.getElementById('runSpriteTests');
+                btn.classList.add('running');
+                btn.disabled = true;
+                btn.textContent = '🎨 Running Sprite Tests...';
+                
+                try {
+                    await tester.testSprite.runTestsByCategory('sprite');
+                } finally {
+                    btn.classList.remove('running');
+                    btn.disabled = false;
+                    btn.textContent = '🎨 Run Sprite Tests';
+                }
+            });
+            
+            document.getElementById('runGameLogicTests').addEventListener('click', async () => {
+                const btn = document.getElementById('runGameLogicTests');
+                btn.classList.add('running');
+                btn.disabled = true;
+                btn.textContent = '🎮 Running Game Logic Tests...';
+                
+                try {
+                    await tester.testSprite.runTestsByCategory('game-logic');
+                } finally {
+                    btn.classList.remove('running');
+                    btn.disabled = false;
+                    btn.textContent = '🎮 Run Game Logic Tests';
+                }
+            });
+            
+            document.getElementById('runEdgeCaseTests').addEventListener('click', async () => {
+                const btn = document.getElementById('runEdgeCaseTests');
+                btn.classList.add('running');
+                btn.disabled = true;
+                btn.textContent = '🔍 Running Edge Case Tests...';
+                
+                try {
+                    await tester.testSprite.runTestsByCategory('edge-case');
+                } finally {
+                    btn.classList.remove('running');
+                    btn.disabled = false;
+                    btn.textContent = '🔍 Run Edge Case Tests';
+                }
+            });
+            
+            document.getElementById('runBenchmark').addEventListener('click', async () => {
+                const btn = document.getElementById('runBenchmark');
+                btn.classList.add('running');
+                btn.disabled = true;
+                btn.textContent = '📊 Running Benchmark...';
+                
+                try {
+                    await tester.runPerformanceBenchmark();
+                } finally {
+                    btn.classList.remove('running');
+                    btn.disabled = false;
+                    btn.textContent = '📊 Run Performance Benchmark';
+                }
+            });
+            
+            document.getElementById('exportResults').addEventListener('click', () => {
+                tester.exportResults();
+            });
+            
+            document.getElementById('toggleTestPanel').addEventListener('click', () => {
+                if (tester.testSprite.testContainer.style.display === 'none') {
+                    tester.testSprite.show();
+                } else {
+                    tester.testSprite.hide();
+                }
+            });
+            
+            console.log('🧪 TestSprite framework controls initialized!');
+            console.log('📋 Available test categories: performance, sprite, game-logic, edge-case');
+            console.log('⌨️ Use Ctrl+Shift+T to toggle the test panel');
+        });
+    </script>
+</body>
+</html>
